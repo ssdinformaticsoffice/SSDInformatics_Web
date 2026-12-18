@@ -4,7 +4,10 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const Login = () => {
+
   const navigate = useNavigate();
+
+  const API_URL = import.meta.env.VITE_API_URL ;
 
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -39,7 +42,7 @@ const Login = () => {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:5000/api/admin/login",
+        `${API_URL}/admin/login`,
         formData
       );
 
@@ -50,8 +53,8 @@ const Login = () => {
     } catch (error) {
       alert(
         error.response?.data?.message ||
-          error.message ||
-          "Login failed"
+        error.message ||
+        "Login failed"
       );
     } finally {
       setLoading(false);
@@ -388,6 +391,7 @@ const Login = () => {
               <div className="pt-1 text-center">
                 <button
                   type="button"
+                  onClick={() => navigate("/sendotp")}
                   className="text-[9px] font-light text-cyan-400/60 transition-colors hover:text-cyan-400 hover:underline sm:text-xs"
                 >
                   Forgot Password?
