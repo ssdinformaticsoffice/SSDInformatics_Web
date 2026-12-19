@@ -14,6 +14,7 @@ import OurSoftware from "../components/home/OurSoftware";
 import OurTopClient from "../components/home/OurTopClient";
 import OurBranches from "../components/home/OurBranches";
 import Cirtficates from "../components/home/Cirtficates";
+import InquiryPopup from "../components/InquiryPopup";
 
 const Home = () => {
   const [homeData, setHomeData] = useState(null);
@@ -61,6 +62,7 @@ const Home = () => {
         <Testimonials />
         <Cirtficates/>
         <CTA />
+        <InquiryPopup />
       </>
     );
   
