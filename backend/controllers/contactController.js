@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Contact from "../models/Contact.js";
 import Notification from "../models/Notification.js";
 
@@ -54,6 +55,41 @@ export const getAllContacts = async (req, res) => {
       data: contacts,
     });
   } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Server Error",
+    });
+  }
+};
+
+// Delete Contact Message (Admin)
+export const deleteContact = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid contact ID",
+      });
+    }
+
+    const deletedContact = await Contact.findByIdAndDelete(id);
+
+    if (!deletedContact) {
+      return res.status(404).json({
+        success: false,
+        message: "Contact message not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Contact message deleted successfully",
+    });
+  } catch (error) {
+    console.log(error);
+
     res.status(500).json({
       success: false,
       message: "Server Error",

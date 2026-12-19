@@ -77,7 +77,7 @@ export const loginAdmin = async (req, res) => {
     }
 
     // Check Admin
-    const admin = await Admin.findOne({ email });
+    const admin = await Admin.findOne({ email: email.trim().toLowerCase() });
 
     if (!admin) {
       return res.status(404).json({

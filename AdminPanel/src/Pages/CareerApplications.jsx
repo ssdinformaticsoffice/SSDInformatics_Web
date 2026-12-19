@@ -311,6 +311,51 @@ const CareerApplications = () => {
   };
 
   // =====================================================
+  // Download Resume
+  // =====================================================
+
+  const getResumeMimeType = (fileName = "") => {
+    const ext = fileName.split(".").pop()?.toLowerCase();
+    if (ext === "pdf") return "application/pdf";
+    if (ext === "doc") return "application/msword";
+    if (ext === "docx") {
+      return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+    }
+    return "application/octet-stream";
+  };
+
+  const handleDownloadResume = async (resume) => {
+    if (!resume?.fileUrl) return;
+
+    const fileName = resume.fileName || "resume.pdf";
+
+    try {
+      const response = await fetch(resume.fileUrl);
+      if (!response.ok) {
+        throw new Error(`Failed to fetch resume: ${response.status}`);
+      }
+
+      const buffer = await response.arrayBuffer();
+      const blob = new Blob([buffer], {
+        type: getResumeMimeType(fileName),
+      });
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+    } catch (err) {
+      console.error("Resume Download Error:", err);
+      window.open(resume.fileUrl, "_blank", "noreferrer");
+    }
+  };
+
+  // =====================================================
   // Statistics
   // =====================================================
 
@@ -990,18 +1035,18 @@ const CareerApplications = () => {
 
                   {selectedApplication.resume
                     ?.fileUrl && (
-                    <a
-                      href={
-                        selectedApplication.resume
-                          .fileUrl
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleDownloadResume(
+                          selectedApplication.resume
+                        )
                       }
-                      target="_blank"
-                      rel="noreferrer"
                       className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5"
                     >
                       <FileText size={17} />
                       View Resume
-                    </a>
+                    </button>
                   )}
                 </div>
               </div>

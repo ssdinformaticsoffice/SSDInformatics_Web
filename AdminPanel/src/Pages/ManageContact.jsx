@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 import {
   Mail,
@@ -8,12 +10,14 @@ import {
   CheckCircle,
   MessageCircle,
   Eye,
+  Trash2,
   X,
 } from "lucide-react";
 
 const ManageContact = () => {
   const [contacts, setContacts] = useState([]);
   const [selectedContact, setSelectedContact] = useState(null);
+  const [deletingId, setDeletingId] = useState(null);
 
   // ================================
   // Fetch Contacts
@@ -45,6 +49,54 @@ const ManageContact = () => {
       setContacts(res.data.data || []);
     } catch (error) {
       console.log("Contact Fetch Error:", error);
+    }
+  };
+
+  // ================================
+  // Delete Contact
+  // ================================
+
+  const handleDeleteContact = async (contact) => {
+    if (!contact?._id) return;
+
+    const confirmed = window.confirm(
+      `Are you sure you want to delete the message from "${contact.name || "this sender"}"?`
+    );
+
+    if (!confirmed) return;
+
+    try {
+      setDeletingId(contact._id);
+      const token = localStorage.getItem("token");
+
+      const res = await axios.delete(
+        `${API_URL}/contact/${contact._id}`,
+        token
+          ? { headers: { Authorization: `Bearer ${token}` } }
+          : undefined
+      );
+
+      if (res.data?.success) {
+        setContacts((prev) =>
+          prev.filter((item) => item._id !== contact._id)
+        );
+
+        if (selectedContact?._id === contact._id) {
+          setSelectedContact(null);
+        }
+
+        toast.success(
+          res.data.message || "Contact message deleted successfully"
+        );
+      }
+    } catch (error) {
+      console.error("Contact Delete Error:", error);
+      toast.error(
+        error.response?.data?.message ||
+          "Failed to delete contact message"
+      );
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -620,11 +672,30 @@ const ManageContact = () => {
                   <span className="block text-xs sm:text-sm text-blue-200/70 line-clamp-2 break-words">
                     {item.message || "No message provided."}
                   </span>
-                  <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 transition-colors hover:text-cyan-300">
+                </button>
+
+                <div className="mt-2 flex items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedContact(item)}
+                    aria-label={`View full message from ${item.name}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 transition-colors hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                  >
                     <Eye size={14} aria-hidden="true" />
                     View full message
-                  </span>
-                </button>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteContact(item)}
+                    disabled={deletingId === item._id}
+                    aria-label={`Delete message from ${item.name}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-400 transition-colors hover:text-rose-300 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-400"
+                  >
+                    <Trash2 size={14} aria-hidden="true" />
+                    {deletingId === item._id ? "Deleting..." : "Delete"}
+                  </button>
+                </div>
 
                 {/* Subject / Phone */}
 
@@ -772,16 +843,30 @@ const ManageContact = () => {
                     </td>
 
                     <td className="px-4 py-4 text-sm">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedContact(item)}
-                        aria-label={`View full message from ${item.name}`}
-                        title="View full message"
-                        className="inline-flex max-w-full items-center gap-2 rounded text-left text-blue-200/70 transition-colors hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
-                      >
-                        <span className="truncate">{item.message || "No message provided."}</span>
-                        <span className="shrink-0 text-xs font-semibold text-blue-400">View</span>
-                      </button>
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedContact(item)}
+                          aria-label={`View full message from ${item.name}`}
+                          title="View full message"
+                          className="inline-flex min-w-0 flex-1 items-center gap-2 rounded text-left text-blue-200/70 transition-colors hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                        >
+                          <span className="truncate">{item.message || "No message provided."}</span>
+                          <span className="shrink-0 text-xs font-semibold text-blue-400">View</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteContact(item)}
+                          disabled={deletingId === item._id}
+                          aria-label={`Delete message from ${item.name}`}
+                          title="Delete message"
+                          className="inline-flex shrink-0 items-center gap-1 rounded text-xs font-semibold text-rose-400 transition-colors hover:text-rose-300 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-400"
+                        >
+                          <Trash2 size={14} aria-hidden="true" />
+                          <span>{deletingId === item._id ? "Deleting..." : "Delete"}</span>
+                        </button>
+                      </div>
                     </td>
 
                     <td className="px-4 py-4 text-blue-200/40 text-sm whitespace-nowrap">
@@ -881,6 +966,8 @@ const ManageContact = () => {
           </section>
         </div>
       )}
+
+      <ToastContainer position="top-right" autoClose={3000} theme="dark" />
 
     </div>
   );

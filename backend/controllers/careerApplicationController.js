@@ -63,8 +63,7 @@ export const createCareerApplication = async (req, res) => {
             folder: "ssd-informatics/career-resumes",
             resource_type: "raw",
             public_id: `${Date.now()}-${req.file.originalname
-              .replace(/\s+/g, "-")
-              .replace(/\.[^/.]+$/, "")}`,
+              .replace(/\s+/g, "-")}`,
           },
           (error, result) => {
             if (error) {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 import {
   Users,
@@ -12,8 +13,8 @@ import {
   Zap,
   GitBranch,
 } from "lucide-react";
-
 const Dashboard = () => {
+  const navigate = useNavigate();
   const API_URL = import.meta.env.VITE_API_URL;
 
   const [dashboardData, setDashboardData] = useState({
@@ -57,40 +58,24 @@ const Dashboard = () => {
       ] = await Promise.all([
         axios.get(`${API_URL}/contact`),
 
-        axios.get(
-          `${API_URL}/career-applications`,
-          getAuthConfig()
-        ),
+        axios.get(`${API_URL}/career-applications`, getAuthConfig()),
 
-        axios.get(
-          `${API_URL}/careers/all`,
-          getAuthConfig()
-        ),
+        axios.get(`${API_URL}/careers/all`, getAuthConfig()),
 
-        axios.get(
-          `${API_URL}/team/all`,
-          getAuthConfig()
-        ),
+        axios.get(`${API_URL}/team/all`, getAuthConfig()),
 
-        axios.get(
-          `${API_URL}/branches/all`,
-          getAuthConfig()
-        ),
+        axios.get(`${API_URL}/branches/all`, getAuthConfig()),
       ]);
 
       setDashboardData({
         contacts: contactsResponse.data?.data?.length || 0,
-        applications:
-          applicationsResponse.data?.data?.length || 0,
+        applications: applicationsResponse.data?.data?.length || 0,
         careers: careersResponse.data?.data?.length || 0,
         team: teamResponse.data?.data?.length || 0,
         branches: branchesResponse.data?.data?.length || 0,
       });
     } catch (error) {
-      console.error(
-        "Dashboard Data Fetch Error:",
-        error
-      );
+      console.error("Dashboard Data Fetch Error:", error);
     } finally {
       setLoading(false);
     }
@@ -211,7 +196,6 @@ const Dashboard = () => {
 
   return (
     <div className="w-full px-4 sm:px-5 md:px-6 lg:px-8 py-4 sm:py-5 md:py-6 lg:py-8 min-w-0 max-w-full overflow-x-hidden">
-
       {/* ================================
           PAGE HEADER
       ================================= */}
@@ -264,25 +248,39 @@ const Dashboard = () => {
           return (
             <div
               key={index}
+              onClick={() => {
+                const routes = {
+                  "Contact Messages": "/admin/contact",
+                  "Career Applications": "/admin/career-applications",
+                  Careers: "/admin/careers",
+                  "Team Members": "/admin/team",
+                  Branches: "/admin/branches",
+                };
+
+                navigate(routes[item.title]);
+              }}
+              role="button"
+              tabIndex={0}
               className="
-                group
-                w-full
-                min-w-0
-                max-w-full
-                relative
-                overflow-hidden
-                rounded-2xl
-                transition-all
-                duration-300
-                hover:scale-[1.02]
-                hover:shadow-2xl
-                bg-[#0a1628]/60
-                backdrop-blur-xl
-                border
-                border-blue-500/10
-                shadow-lg
-                hover:border-cyan-400/30
-              "
+    group
+    cursor-pointer
+    w-full
+    min-w-0
+    max-w-full
+    relative
+    overflow-hidden
+    rounded-2xl
+    transition-all
+    duration-300
+    hover:scale-[1.02]
+    hover:shadow-2xl
+    bg-[#0a1628]/60
+    backdrop-blur-xl
+    border
+    border-blue-500/10
+    shadow-lg
+    hover:border-cyan-400/30
+  "
             >
               {/* Card Background */}
               <div
@@ -297,10 +295,8 @@ const Dashboard = () => {
 
               {/* Card Content */}
               <div className="relative p-4 sm:p-5 lg:p-6">
-
                 {/* Icon & Trend */}
                 <div className="flex items-start justify-between mb-3 sm:mb-4">
-
                   <div
                     className={`p-2.5 sm:p-3 rounded-xl ${item.bgColor} backdrop-blur-sm border border-white/5`}
                   >
@@ -336,7 +332,6 @@ const Dashboard = () => {
 
                 {/* Count */}
                 <div className="flex items-end justify-between mt-1 sm:mt-2">
-
                   <p
                     className="
                       text-2xl
@@ -368,7 +363,6 @@ const Dashboard = () => {
       ================================= */}
 
       <div className="mt-6 sm:mt-8 lg:mt-10 grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 w-full min-w-0">
-
         {/* Recent Activity */}
 
         <div className="lg:col-span-2 w-full min-w-0">
@@ -386,13 +380,10 @@ const Dashboard = () => {
               max-w-full
             "
           >
-
             {/* Header */}
 
             <div className="flex items-center justify-between p-4 sm:p-5 lg:p-6 border-b border-blue-500/10">
-
               <div className="flex items-center gap-3">
-
                 <div className="p-2 bg-cyan-500/10 rounded-lg border border-cyan-500/10">
                   <Activity className="w-5 h-5 text-cyan-400" />
                 </div>
@@ -406,15 +397,12 @@ const Dashboard = () => {
                     Overview of your active modules
                   </p>
                 </div>
-
               </div>
-
             </div>
 
             {/* Activities */}
 
             <ul className="divide-y divide-blue-500/5">
-
               {recentActivities.map((activity) => (
                 <li
                   key={activity.id}
@@ -430,15 +418,12 @@ const Dashboard = () => {
                     group
                   "
                 >
-
                   <div className="flex items-start gap-3 sm:gap-4 min-w-0 flex-1">
-
                     <div className="mt-0.5 flex-shrink-0">
                       {getStatusIcon(activity.status)}
                     </div>
 
                     <div className="min-w-0 flex-1">
-
                       <p className="text-sm sm:text-base text-white/90 truncate">
                         {activity.title}
                       </p>
@@ -446,26 +431,20 @@ const Dashboard = () => {
                       <p className="text-xs text-blue-200/40 mt-0.5">
                         {activity.time}
                       </p>
-
                     </div>
-
                   </div>
 
                   <div className="flex-shrink-0 ml-3">
-
                     <span
                       className={`text-[10px] font-medium px-2.5 py-1 rounded-full ${getStatusColor(
-                        activity.status
+                        activity.status,
                       )}`}
                     >
                       Active
                     </span>
-
                   </div>
-
                 </li>
               ))}
-
             </ul>
           </div>
         </div>
@@ -473,7 +452,6 @@ const Dashboard = () => {
         {/* Quick Stats */}
 
         <div className="lg:col-span-1 w-full min-w-0">
-
           <div
             className="
               bg-[#0a1628]/60
@@ -489,13 +467,10 @@ const Dashboard = () => {
               h-full
             "
           >
-
             {/* Header */}
 
             <div className="p-4 sm:p-5 lg:p-6 border-b border-blue-500/10">
-
               <div className="flex items-center gap-3">
-
                 <div className="p-2 bg-purple-500/10 rounded-lg border border-purple-500/10">
                   <Zap className="w-5 h-5 text-purple-400" />
                 </div>
@@ -509,49 +484,38 @@ const Dashboard = () => {
                     Active modules overview
                   </p>
                 </div>
-
               </div>
-
             </div>
 
             {/* Stats */}
 
             <div className="p-4 sm:p-5 lg:p-6 space-y-4">
-
               {/* Contact */}
 
               <div className="flex items-center justify-between p-3 bg-blue-500/5 rounded-xl border border-blue-500/5 hover:border-cyan-400/20 transition-colors">
-
                 <div className="flex items-center gap-3">
-
                   <div className="p-2 bg-cyan-500/10 rounded-lg">
                     <MessageSquare className="w-4 h-4 text-cyan-400" />
                   </div>
 
                   <div>
-                    <p className="text-blue-200/60 text-xs">
-                      Contact Messages
-                    </p>
+                    <p className="text-blue-200/60 text-xs">Contact Messages</p>
 
                     <p className="text-white font-semibold text-sm">
                       {loading ? "..." : dashboardData.contacts}
                     </p>
                   </div>
-
                 </div>
 
                 <span className="text-emerald-400 text-xs font-medium">
                   Live
                 </span>
-
               </div>
 
               {/* Applications */}
 
               <div className="flex items-center justify-between p-3 bg-blue-500/5 rounded-xl border border-blue-500/5 hover:border-cyan-400/20 transition-colors">
-
                 <div className="flex items-center gap-3">
-
                   <div className="p-2 bg-emerald-500/10 rounded-lg">
                     <Briefcase className="w-4 h-4 text-emerald-400" />
                   </div>
@@ -565,99 +529,78 @@ const Dashboard = () => {
                       {loading ? "..." : dashboardData.applications}
                     </p>
                   </div>
-
                 </div>
 
                 <span className="text-emerald-400 text-xs font-medium">
                   Live
                 </span>
-
               </div>
 
               {/* Careers */}
 
               <div className="flex items-center justify-between p-3 bg-blue-500/5 rounded-xl border border-blue-500/5 hover:border-cyan-400/20 transition-colors">
-
                 <div className="flex items-center gap-3">
-
                   <div className="p-2 bg-purple-500/10 rounded-lg">
                     <Briefcase className="w-4 h-4 text-purple-400" />
                   </div>
 
                   <div>
-                    <p className="text-blue-200/60 text-xs">
-                      Career Positions
-                    </p>
+                    <p className="text-blue-200/60 text-xs">Career Positions</p>
 
                     <p className="text-white font-semibold text-sm">
                       {loading ? "..." : dashboardData.careers}
                     </p>
                   </div>
-
                 </div>
 
                 <span className="text-emerald-400 text-xs font-medium">
                   Live
                 </span>
-
               </div>
 
               {/* Team */}
 
               <div className="flex items-center justify-between p-3 bg-blue-500/5 rounded-xl border border-blue-500/5 hover:border-cyan-400/20 transition-colors">
-
                 <div className="flex items-center gap-3">
-
                   <div className="p-2 bg-amber-500/10 rounded-lg">
                     <Users className="w-4 h-4 text-amber-400" />
                   </div>
 
                   <div>
-                    <p className="text-blue-200/60 text-xs">
-                      Team Members
-                    </p>
+                    <p className="text-blue-200/60 text-xs">Team Members</p>
 
                     <p className="text-white font-semibold text-sm">
                       {loading ? "..." : dashboardData.team}
                     </p>
                   </div>
-
                 </div>
 
                 <span className="text-emerald-400 text-xs font-medium">
                   Live
                 </span>
-
               </div>
 
               {/* Branches */}
 
               <div className="flex items-center justify-between p-3 bg-blue-500/5 rounded-xl border border-blue-500/5 hover:border-cyan-400/20 transition-colors">
-
                 <div className="flex items-center gap-3">
-
                   <div className="p-2 bg-orange-500/10 rounded-lg">
                     <GitBranch className="w-4 h-4 text-orange-400" />
                   </div>
 
                   <div>
-                    <p className="text-blue-200/60 text-xs">
-                      Branches
-                    </p>
+                    <p className="text-blue-200/60 text-xs">Branches</p>
 
                     <p className="text-white font-semibold text-sm">
                       {loading ? "..." : dashboardData.branches}
                     </p>
                   </div>
-
                 </div>
 
                 <span className="text-emerald-400 text-xs font-medium">
                   Live
                 </span>
-
               </div>
-
             </div>
           </div>
         </div>
@@ -672,7 +615,6 @@ const Dashboard = () => {
           © 2026 SSD INFORMATICS. All rights reserved.
         </p>
       </div>
-
     </div>
   );
 };
