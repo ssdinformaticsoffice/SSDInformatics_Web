@@ -4,7 +4,7 @@ const clients = [
   {
     name: "UG Pharmaceuticals",
     logo: "/images/ug-pharmaceuticals.png",
-    category: "Pharmaceuticals",
+    category: "UG Pharmaceuticals",
     path: "https://ugpharmaceuticals.in/",
   },
   {
@@ -24,6 +24,24 @@ const clients = [
     logo: "/images/navgatee.png",
     category: "Automobile Industry",
     path: "https://navgatee.com/",
+  },
+  {
+    name: "DayNight ElderCare Services",
+    logo: "/images/Daynighteldercare_logo.png",
+    category: "DayNight ElderCare Services",
+    path: "https://daynighteldercare.in/",
+  },
+  {
+    name: "V2MS",
+    logo: "/images/V2MS_logo.jpeg",
+    category: "Outdoor Playground Equipment",
+    path: "https://v2ms.in/",
+  },
+  {
+    name: "Newstooth Website",
+    logo: "/images/News_tooth_Logo.jpeg",
+    category: "Newstooth ",
+    path: "https://newstooth.in/",
   },
 ];
 
@@ -51,19 +69,19 @@ function OurTopClient() {
         </div>
 
         {/* Logo Slider */}
-        <div className="relative mt-12 overflow-hidden sm:mt-16">
+        <div className="relative mt-12 overflow-hidden rounded-xl sm:mt-16">
           {/* Left Gradient */}
-          <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-16 bg-gradient-to-r from-slate-950 to-transparent sm:w-24" />
+          {/* <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-16 bg-gradient-to-r from-slate-950 to-transparent sm:w-24" /> */}
 
           {/* Right Gradient */}
-          <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-16 bg-gradient-to-l from-slate-950 to-transparent sm:w-24" />
+          {/* <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-16 bg-gradient-to-l from-slate-950 to-transparent sm:w-24" /> */}
 
           {/* Moving Track */}
-          <div className="client-slider-track flex w-max items-center">
+          <div className="client-slider-track flex w-max items-center rounded-lg">
             {infiniteClients.map((client, index) => (
               <div
                 key={`${client.name}-${index}`}
-                className="mx-2 flex h-20 w-40 shrink-0 items-center justify-center bg-white sm:mx-4 sm:h-32 sm:w-52 lg:w-60"
+                className="mx-2 flex h-20 w-40 px-5 py-3 shrink-0 items-center justify-center bg-white sm:mx-4 sm:h-32 sm:w-52 lg:w-60 rounded-xl"
               >
                 <a
                   href={client.path}
